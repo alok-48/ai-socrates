@@ -9,19 +9,31 @@ A machine learning-based Socratic tutoring system using GPT-2 for philosophy and
 - Socratic method: Stimulates critical thinking through questions
 - GPU acceleration with CUDA (if available)
 
-## Setup
+## Installation
 
-1. Install dependencies:
+1. Clone the repository:
+   ```
+   git clone https://github.com/alok-48/ai-socrates.git
+   cd ai-socrates
+   ```
+
+2. Create and activate virtual environment:
+   ```
+   python -m venv .venv
+   .venv\Scripts\activate  # On Windows
+   ```
+
+3. Install dependencies:
    ```
    pip install -r requirements.txt
    ```
 
-2. Run the application:
+4. Run the application:
    ```
    python backend/app.py
    ```
 
-3. Open browser to `http://localhost:5000`
+5. Open browser to `http://localhost:5000`
 
 ## Technologies
 
@@ -34,4 +46,4 @@ A machine learning-based Socratic tutoring system using GPT-2 for philosophy and
 
 - Model is saved/loaded using Pickle as per requirements.
 - For fine-tuning, prepare data in `data/` and implement in `models.py`.
-- Default user: user/pass
+- Default user: username `user`, password `pass`
