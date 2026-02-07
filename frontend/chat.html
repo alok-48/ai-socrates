@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AI Socrates - Chat</title>
+    <script src="https://cdn.socket.io/4.0.0/socket.io.min.js"></script>
+</head>
+<body>
+    <h1>AI Socrates Learning System</h1>
+    <div id="chat">
+        <div id="messages"></div>
+        <input type="text" id="messageInput" placeholder="Ask a question...">
+        <button onclick="sendMessage()">Send</button>
+    </div>
+    <a href="/logout">Logout</a>
+    <script>
+        const socket = io();
+        const messages = document.getElementById('messages');
+        const messageInput = document.getElementById('messageInput');
+
+        socket.on('response', function(data) {
+            const msg = document.createElement('div');
+            msg.textContent = 'Socrates: ' + data.response;
+            messages.appendChild(msg);
+        });
+
+        function sendMessage() {
+            const message = messageInput.value;
+            if (message) {
+                const msg = document.createElement('div');
+                msg.textContent = 'You: ' + message;
+                messages.appendChild(msg);
+                socket.emit('message', {message: message});
+                messageInput.value = '';
+            }
+        }
+    </script>
+</body>
+</html>

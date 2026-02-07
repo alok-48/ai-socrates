@@ -1,0 +1,8 @@
+Flask
+Flask-Login
+Flask-SocketIO
+transformers
+torch
+accelerate
+python-socketio
+python-engineio
